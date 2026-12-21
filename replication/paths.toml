@@ -1,0 +1,21 @@
+# Input and work paths of the replication scripts (relative paths are relative to this file).
+# See README.md, "Data".
+
+# Merged reads of Jeong et al. (2024): constrained and unconstrained data sets
+jeong_cons = "raw/constrained.assembled.fastq"
+jeong_uncons = "raw/unconstrained.assembled.fastq"
+
+# Reads of the IIBCE data set (barcodes removed)
+iibce = "raw/iibce.fastq"
+
+# Clones of the repositories of Gimpel et al. (2024); setup.sh of the notebooks downloads
+# and merges the reads of 07_PoolExperiments
+dt4dds_notebooks = "raw/dt4dds-benchmark_notebooks"
+dt4dds_benchmark = "raw/dt4dds-benchmark"
+
+# Samples, consensus files and per-run results (several hundred GB for all the data sets)
+work = "work"
+
+# Python interpreter of the environment where pyrsdeco is installed (used by the benchmark,
+# which runs in the environment of dt4dds-benchmark)
+pyrsdeco_python = "python"
