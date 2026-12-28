@@ -121,7 +121,7 @@ class Paths:
     jeong_cons: Path              # FASTQ of the constrained data set of Jeong et al.
     jeong_uncons: Path            # FASTQ of the unconstrained data set of Jeong et al.
     iibce: Path                   # FASTQ of the IIBCE data set
-    dt4dds_notebooks: Path        # clone of dt4dds-benchmark_notebooks (with the data of setup.sh)
+    dt4dds_notebooks: Path        # clone of dt4dds-benchmark_notebooks (with the reads of download.py gimpel)
     dt4dds_benchmark: Path        # clone of dt4dds-benchmark
     work: Path                    # samples, consensus files and per-run results
     pyrsdeco_python: Path         # Python interpreter with pyrsdeco installed (used by the benchmark)

@@ -13,6 +13,8 @@ This repository accompanies the paper
 It contains the decoder (`pyrsdeco/`) and the scripts and instructions needed to reproduce
 every result reported in the paper (`replication/`, see [replication/README.md](replication/README.md)).
 
+The code is archived in Zenodo: [doi:10.5281/zenodo.25751923](https://doi.org/10.5281/zenodo.25751923).
+
 ## Contents
 
 | Path | |
@@ -112,4 +114,4 @@ See [replication/README.md](replication/README.md).
 
 ## License
 
-TODO
+MIT, see [LICENSE](LICENSE).

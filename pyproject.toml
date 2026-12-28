@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,6 +8,7 @@ version = "1.0.0"
 description = "Clustering and Reed-Solomon + LT decoding of DNA storage reads with quality-based erasures"
 readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT"
 dependencies = ["numpy", "numba"]
 
 [project.scripts]
