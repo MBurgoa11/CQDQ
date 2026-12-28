@@ -57,7 +57,7 @@ DATASETS: dict[str, Dataset] = {
     **{f"gimpel_L{r}": _gimpel("L", "worstcase", r, range(5000, 50001, 5000)) for r in (5, 10, 25, 50, 1000)},
     # IIBCE: the clustering of Jeong et al. uses the ranges of the unconstrained data set
     "iibce": Dataset("iibce", "iibce", tuple(range(7500, 9501, 250)), JEONG_UNCONS_DISCARD),
-    # Table S2: 200 samples per size drawn from the full IIBCE FASTQ file
+    # Table S5: 200 samples per size drawn from the full IIBCE FASTQ file
     "iibce_full": Dataset("iibce_full", "iibce", tuple(range(4000, 9501, 500)), JEONG_UNCONS_DISCARD, runs=200,
                           seed="0/clemente"),
 }

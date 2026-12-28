@@ -5,23 +5,31 @@ of the paper and of its supplementary material: the random samples used in every
 scripts that run the experiments.
 
 Every experiment writes to a single CSV file, `results/results.csv`, with one row per data set
-and sample size and one column per algorithm (see [Results CSV](#6-results-csv)).
+and sample size and one column per algorithm (see [Results CSV](#7-results-csv)).
 `results/paper.csv` has the same layout and holds the results reported in the paper, so a
-replication can be checked cell by cell.
+replication can be checked cell by cell. The error profile of the IIBCE data set and the
+classification of the strands of Table S6 are written to their own files,
+`results/table_S{1,2,3,6}.csv` (see [Error profile and strands](#5-error-profile-and-strands)).
 
 | Paper | Data sets | Command (section) |
 |---|---|---|
 | Table 1 | jeong_cons, jeong_uncons | `run.py` ([4](#4-experiments)) |
 | Table 2 | gimpel_L* | `run.py` ([4](#4-experiments)) |
 | Table 3 | iibce | `run.py` ([4](#4-experiments)) |
-| Table 4 (public benchmark) | Gimpel et al., 30× subsamples | `benchmark/` ([5](#5-public-benchmark)) |
-| Table S1 (totals) | gimpel_H*, gimpel_L* | `run.py` ([4](#4-experiments)) |
-| Table S2 (full IIBCE data set) | iibce_full | `run.py --algorithms Cb-Db CmDQ0 Ideal` ([4](#4-experiments)) |
-| Table S3 (ablation) | jeong_cons, jeong_uncons, gimpel_L25, iibce | `run.py` ([4](#4-experiments)) |
-| Table S4 (queues) | jeong_cons, jeong_uncons, gimpel_H*, gimpel_L*, iibce | `run.py --queues` ([4](#4-experiments)) |
+| Table 4 (public benchmark) | Gimpel et al., 30× subsamples | `benchmark/` ([6](#6-public-benchmark)) |
+| Tables S1–S3 (error profile) | full IIBCE FASTQ file | `error_profile.py` ([5](#5-error-profile-and-strands)) |
+| Table S4 (totals) | gimpel_H*, gimpel_L* | `run.py` ([4](#4-experiments)) |
+| Table S5 (full IIBCE data set) | iibce_full | `run.py --algorithms Cb-Db CmDQ0 CqDQ20 Ideal` ([4](#4-experiments)) |
+| Table S6 (strands of CqDQ20 and CqDQ0) | iibce_full | `strands.py` ([5](#5-error-profile-and-strands)) |
+| Table S7 (ablation) | jeong_cons, jeong_uncons, gimpel_L25, iibce | `run.py` ([4](#4-experiments)) |
+| Table S8 (queues) | jeong_cons, jeong_uncons, gimpel_H*, gimpel_L*, iibce | `run.py --queues` ([4](#4-experiments)) |
 | Figure S2 (threshold) | jeong_cons (68,000), jeong_uncons (72,000) | `run.py --algorithms CqDQ0-40` ([4](#4-experiments)) |
 
-Table S1 adds up, for each data set, the successful runs of all its sample sizes.
+Table S4 adds up, for each data set, the successful runs of all its sample sizes. Two statements
+of the text are also reproduced: the share of reads with indels in the reduced IIBCE data set
+(discussion of Table 3) is in the row `pool` of `results/table_S1.csv`, and CmDQ0 and CqDQ0 succeed
+in exactly the same runs of iibce_full (Section S6) when their per-run results
+(`{work}/iibce_full/{size}/results/{CmDQ0,CqDQ0}.csv`) are compared.
 
 ## Contents
 
@@ -33,8 +41,11 @@ Table S1 adds up, for each data set, the successful runs of all its sample sizes
 | `samples.py` | writes the samples of reads of every run |
 | `gimpel_reads.py` | rebuilds the reads of the Gimpel et al. pool with their quality scores |
 | `run.py` | runs clustering and decoding on the samples and writes the results CSV |
-| `ideal.py` | the Ideal decoder of Table S2 (reads mapped to the encoding oligos) |
-| `queues.py` | statistics of Table S4 |
+| `ideal.py` | the Ideal decoder of Table S5 (reads mapped to the encoding oligos) |
+| `queues.py` | statistics of Table S8 |
+| `align.py` | alignment of reads and consensus strands against the encoding oligos (Sections S4 and S6) |
+| `error_profile.py` | Tables S1–S3: error profile of the IIBCE data set |
+| `strands.py` | Table S6: strands of Cq decoded by D_Q20 and D_Q0 on iibce_full |
 | `samples/` | positions of the reads of every sample of jeong_cons, jeong_uncons and iibce; names of the reads of the Gimpel et al. data sets |
 | `benchmark/` | public benchmark of Gimpel et al. (dt4dds-benchmark) |
 | `results/paper.csv` | results reported in the paper |
@@ -84,8 +95,8 @@ change the consensus by quality. It then writes the reads to `iibce` of `paths.t
 their original names, as in the file used in the paper, and checks the SHA-256 above.
 
 The 1,500 encoding oligos of this data set (152 nt each) are in
-[`../data/iibce_oligos.txt`](../data/iibce_oligos.txt), one per line; only the Ideal decoder of
-Table S2 uses them.
+[`../data/iibce_oligos.txt`](../data/iibce_oligos.txt), one per line. They are used by the Ideal
+decoder (Table S5) and by the alignments of Tables S1–S3 and S6.
 
 ### Gimpel et al. (gimpel_H*, gimpel_L* and the public benchmark)
 
@@ -179,8 +190,13 @@ All the results of the paper and of its supplementary material:
 python run.py all --algorithms paper --queues --clean
 python run.py jeong_cons --sizes 68000 --algorithms CqDQ0-40 --clean
 python run.py jeong_uncons --sizes 72000 --algorithms CqDQ0-40 --clean
-python run.py iibce_full --algorithms Cb-Db CmDQ0 Ideal --clean
+python strands.py --clean
+python run.py iibce_full --algorithms Cb-Db CmDQ0 CqDQ0 CqDQ20 Ideal --clean
+python error_profile.py
 ```
+
+`strands.py` (Table S6) runs the decodings CqDQ0 and CqDQ20 of iibce_full, which `run.py` then
+reuses; CqDQ0 is only needed to compare it with CmDQ0 run by run.
 
 The work is resumable: samples, consensus files and per-run results already in the work folder
 are not computed again, so an interrupted command can simply be run again. Per-run results
@@ -188,7 +204,33 @@ are kept in `{work}/{dataset}/{size}/results/{algorithm}.csv` (result of each ru
 2 wrong data, 0 not all symbols inferred). With `--clean`, the samples and consensus files of
 each sample size are deleted once its results are written.
 
-## 5. Public benchmark
+## 5. Error profile and strands
+
+```bash
+python error_profile.py [--processes P]
+python strands.py [--processes P] [--clean]
+```
+
+Both align sequences against the 1,500 encoding oligos of the IIBCE data set (`align.py`): by edit
+distance with unit costs, against the 3 oligos that share most 14-mers with the sequence, with a
+free 3' end (the IIBCE reads are cut to 152 nt, so an insertion pushes the last bases of the oligo
+out of the read). A sequence at distance at most 30 from its nearest oligo is aligned.
+
+`error_profile.py` aligns every read of the IIBCE FASTQ file (a few seconds) and writes:
+
+| File | |
+|---|---|
+| `results/table_S1.csv` | reads, aligned, not aligned, exact and with errors (Table S1, row `full`), and the same for the 10,000 reads of the reduced data set of Table 3 (row `pool`), with the reads with indels |
+| `results/table_S2.csv` | for each quality score: correct bases and all bases of the aligned reads with that score, empirical probability of a correct base and probability according to the Phred scale |
+| `results/table_S3.csv` | substitutions, insertions and deletions, oligo bases covered by the alignments and the rate of each error type |
+
+`strands.py` decodes, strand by strand, the Cq consensus strands of every run of iibce_full with
+the RS decoder as D_Q0 and D_Q20 do, aligns them against the oligos and classifies the strands read
+by the decoders. It writes `{work}/iibce_full/{size}/results/strands.csv` for each sample size and
+`results/table_S6.csv`, with one row per sample size and strand type; the rows with sample size
+`total` are Table S6. It runs the clustering and the decodings it needs, like `run.py`.
+
+## 6. Public benchmark
 
 Table 4 runs pyrsdeco inside the benchmark of Gimpel et al. (`07_PoolExperiments`,
 design `fountain_medium`) on the ten subsamples at sequencing depth 30× of each data set, provided
@@ -237,7 +279,7 @@ Files in `benchmark/`: `pyrsdeco_dt4dds.py` (the clustering `PyRSDeco` and the c
 `RSDecoFountain` for the benchmark), `cluster_dt4dds.py` and `pyrsdeco_cli.py` (the subprocesses
 they run), and the three scripts above.
 
-## 6. Results CSV
+## 7. Results CSV
 
 Table 1 of the paper also shows the results reported by Jeong et al. (2024) for their decoders;
 they are not part of the CSV.

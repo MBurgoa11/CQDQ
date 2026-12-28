@@ -1,4 +1,4 @@
-"""Ideal decoder of Table S2: the reads are mapped to the encoding oligos instead of being clustered.
+"""Ideal decoder of Table S5: the reads are mapped to the encoding oligos instead of being clustered.
 
 Each read is compared with every encoding oligo (data/{code}_oligos.txt) by the number of RS
 symbols (groups of 4 bases) in which they differ. If its nearest oligo differs in fewer than 3

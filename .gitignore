@@ -9,4 +9,5 @@ dist/
 replication/raw/
 replication/work/
 replication/results/results.csv
+replication/results/table_S*.csv
 replication/results/*.tmp

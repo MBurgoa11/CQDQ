@@ -1,4 +1,4 @@
-"""Statistics of Table S4: RS-corrected consensus strands of Cm, by number of bases changed.
+"""Statistics of Table S8: RS-corrected consensus strands of Cm, by number of bases changed.
 
 Every consensus strand written by Cm is decoded with the inner RS decoder, 
 without erasures. A corrected strand goes to queue U1 if the correction 

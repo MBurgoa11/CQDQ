@@ -51,7 +51,7 @@ def one_based(table, i):
 
 
 def inv_t(i):
-    """inv_t(i) of the original decoder: inverse of i for i in 1..255; inv_t(256) = 0."""
+    """inverse of i for i in 1..255; inv_t(256) = 0."""
     return one_based(INV, i)
 
 

@@ -8,7 +8,7 @@ For each data set and sample size: writes the random samples of the runs
 the requested algorithms, decodes every sample with each algorithm and stores
 the number of successful runs in the results CSV, in the row (data set, sample
 size) and the column of the algorithm. With --queues it also classifies the
-RS-corrected consensus strands of Cm (Table S4). Everything is resumable: the
+RS-corrected consensus strands of Cm (Table S8). Everything is resumable: the
 samples, consensus files and per-run results already in the work folder are
 not computed again.
 
@@ -152,7 +152,7 @@ def main() -> int:
     ap.add_argument("datasets", nargs="+", help="data sets (all, gimpel_H, gimpel_L or a name)")
     ap.add_argument("--sizes", type=int, nargs="+", help="sample sizes (default: all those of the paper)")
     ap.add_argument("--algorithms", nargs="+", default=["paper"], help="algorithms (default: paper)")
-    ap.add_argument("--queues", action="store_true", help="also compute the statistics of Table S4")
+    ap.add_argument("--queues", action="store_true", help="also compute the statistics of Table S8")
     ap.add_argument("--processes", type=int, default=min(8, os.cpu_count() or 1))
     ap.add_argument("--results", type=Path, default=RESULTS, help="results CSV (default: %(default)s)")
     ap.add_argument("--config", type=Path, help="paths file (default: paths.toml)")
